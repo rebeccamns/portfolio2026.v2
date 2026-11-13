@@ -1,0 +1,34 @@
+export const profile = {
+  name: "Rebecca Mansjhur",
+  tagline: "Junior product designer with software engineering background",
+  intro: [
+    "I’m a software engineering student and product designer. I overthink, so user don't have to.",
+    "All my experience in design thinking lead me not just to solve problem, but to think all possible way to make user comfortable.",
+  ],
+  location: "Banten, Indonesia",
+  email: "rebeccamnsjh@gmail.com",
+  links: {
+    LinkedIn: "https://www.linkedin.com/in/rebecca-mansjhur-248ba532b",
+    Behance: "https://www.behance.net/ecamns",
+    WhatsApp: "https://wa.me/6282346301108", // wa.me needs country code 62, no leading 0
+  },
+  resumeUrl: "https://drive.google.com/file/d/1gwl6doQJfV1F4Tz1m7SLxNNIcxqqOqY4/view",
+  skills: {
+    Design: ["Figma", "UI/UX Design", "Prototyping", "Design Thinking", "Design Systems", "User Research"],
+    Engineering: ["Next js", "Python", "HTML / CSS / JS", "Java", "SQL"],
+    "Data & ML": ["Machine Learning", "Deep Learning"],
+    Tools: ["Power BI", "Git / GitHub", "Notion"],
+  },
+  experience: [
+    { period: "2026", role: "Product Designer Intern", org: "OPPO Manufacturing Indonesia", points: ["Designing internal manufacturing and operations products, covering both UI design to Frontend."] },
+    { period: "Feb 2025 – Feb 2026", role: "UI/UX Developer Intern", org: "PT Siaga Abdi Utama", points: [
+      "Designed 20+ high-fidelity screens and prototypes across mobile, web, and tablet, translating BRD into clear user flows.",
+      "Worked with stakeholders and developers to align user needs, technical feasibility, and business goals.",
+      "Improved existing designs for usability and clarity, with structured documentation and QA validation." ] },
+    { period: "2023 – 2024", role: "Coordinator Assistant", org: "Bersama Dalam Musik", points: ["Designed Instagram feed posts, visual backgrounds, and event posters for the organization's annual events."] },
+    { period: "May 2024", role: "Environmental Conservation Volunteer", org: "Tzu Chi Foundation", points: ["Joined sustainability sessions and waste sorting for recycling."] },
+    { period: "2022 – 2023", role: "Community Engagement Volunteer", org: "Tangan Kasih Foundation", points: ["Organized outreach sessions at an orphanage on bullying awareness, tolerance, and citizenship."] },
+  ],
+  education: { period: "2022 – Present", school: "Bina Nusantara University", degree: "Computer Science, Software Engineering" },
+  extras: ["NASA Acronym Expansion, NMT/SMT research paper (2024)", "Pneumonia Detection with CNN (2024)", "Foundation C# with Microsoft, freeCodeCamp (Jul 2025)", "AWS Machine Learning Training (Jul 2025)"],
+};
