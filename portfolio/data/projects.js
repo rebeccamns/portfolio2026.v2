@@ -15,6 +15,7 @@ export const projects = [
     summary: "One system for the daily management meeting: papercard, face scan attendance, 5Why with an AI bot, and a dashboard for every role.",
     tags: ["Product Design", "Frontend Development", "Dashboard"],
     image: "/images/daily-management-system.png",
+    video: "/videos/dm.mp4",
     role: "UI/UX and Frontend",
     company: "OPPO Manufacturing Indonesia",
     year: "2026",
@@ -22,21 +23,25 @@ export const projects = [
     team: "UI/UX and frontend with one teammate, plus a backend developer",
     status: "Deployed and in use",
     overview: "Daily Management (DM) moved the daily meeting, the papercard and the problem analysis from Excel into one system.",
+    owned: "I designed the screens and the multi-role dashboard, and built the frontend with one teammate.",
     problem: "The DM meeting ran on Excel files that were not in one place. Nobody could see the full DM flow, from preparing the meeting to closing the problem afterwards.",
     painPoints: [
-      { title: "Papercards and meetings in Excel", body: "Each team kept its own file. Updates were slow and the standard was hard to check." },
-      { title: "Attendance not tracked", body: "There was no record of who joined the meeting, from which department, or for how long." },
-      { title: "No view of the whole flow", body: "Pre-event, during-event and post-event steps lived in separate places, so the numbers could not be matched with the standard." },
-      { title: "Abnormal issues got lost", body: "Problems found on the line had no single place to be logged, assigned to a PIC and closed with a solution." }
+      { title: "Papercards and meetings in Excel", body: "Each team kept its own **Excel file**. Updates were slow and the standard was hard to check.", fix: "**Online papercard** on any device, in real time, updated through PDCA." },
+      { title: "Attendance not tracked", body: "There was **no record** of who joined the meeting, from which department, or for how long.", fix: "**Face scan attendance** records who joined, their department and the meeting duration." },
+      { title: "No view of the whole flow", body: "Pre-event, during-event and post-event steps lived in **separate places**, so the numbers could not be matched with the standard.", fix: "One **end-to-end flow** from pre-event to post-event, with a **dashboard** for each role." },
+      { title: "Abnormal issues got lost", body: "Problems found on the line had **no single place** to be logged, assigned to a PIC and closed with a solution.", fix: "Every abnormal is **recorded** with its solution and PIC. **5Why and PDCA** with an AI bot suggest root causes." }
     ],
     solution: "One end-to-end system that follows the DM flow from pre-event to post-event. Every problem is recorded, assigned to a PIC and closed with a solution, so the same mistake is easier to prevent next time.",
     features: [
-      { title: "Real-time papercard", body: "Fill it on any device. It records in real time and can be updated through PDCA." },
-      { title: "Face scan attendance", body: "Attendance, department and meeting duration are captured without a manual sign-in." },
-      { title: "Meeting summary", body: "The summary and the unsolved problems are written in the same place as the meeting." },
-      { title: "5Why and PDCA with an AI bot", body: "The bot suggests root causes, so the analysis starts from a draft instead of a blank page." },
-      { title: "In-app flowchart board", body: "Teams map the process without leaving the system." },
-      { title: "Insightful dashboard", body: "Built for several roles, each with a different goal." }
+      { title: "Real-time papercard", body: "Fill it on any device. It records in real time and can be updated through PDCA.", solves: [1] },
+      { title: "Face scan attendance", body: "Attendance, department and meeting duration are captured without a manual sign-in.", solves: [2] },
+      { title: "Meeting summary", body: "The summary and the unsolved problems are written in the same place as the meeting.", solves: [3] },
+      { title: "5Why and PDCA with an AI bot", body: "The bot suggests root causes, so the analysis starts from a draft instead of a blank page.", solves: [4] },
+      { title: "In-app flowchart board", body: "Teams map the process without leaving the system.", solves: [3] },
+      { title: "Insightful dashboard", body: "Built for several roles, each with a different goal.", solves: [3, 4] }
+    ],
+    challenges: [
+      { challenge: "A broad scope in six weeks, with many iterations along the way", response: "The team divided the work, and I used Git (pull, push, merge and conflict handling) to keep every change together." }
     ],
     myRole: [
       "Designed the screens and built the frontend with one teammate.",
@@ -66,7 +71,7 @@ export const projects = [
     summary: "One app and one record for the cross-border material return process, designed and built for six user groups.",
     tags: ["Product Design", "Frontend Development", "Workflow Design"],
     image: "/images/return-china.png",
-    video: "/videos/rc-web.mp4",
+    video: "/videos/rc.mp4",
     role: "UI/UX and Frontend",
     company: "OPPO Manufacturing Indonesia",
     year: "2026",
@@ -74,20 +79,26 @@ export const projects = [
     team: "Me for design and frontend, a backend developer still to join",
     status: "Design and frontend done, backend pending",
     overview: "Return China replaced a manual return process across six user groups with one app and one shared record.",
+    owned: "I ran requirements with six user groups, designed the whole app, and built the frontend.",
     problem: "Returning material to China passes through many divisions. It was handled by hand, mistakes happened in the field, and no digital record showed what had happened.",
     painPoints: [
-      { title: "Many divisions, one flow", body: "A return crosses six user groups: PMC, Warehouse, IQC, Return staff, Exim and Admin. Each handled its own part." },
-      { title: "Manual handling", body: "Mistakes happened in the field, during packing and scanning." },
-      { title: "No digital record", body: "Nothing was recorded in detail, so nobody could trace a return from start to finish." }
+      { title: "Many divisions, one flow", body: "A return crosses **six user groups**: PMC, Warehouse, IQC, Return staff, Exim and Admin. Each handled its own part.", fix: "**One app** for the full return process. All six groups work in the same system." },
+      { title: "Manual handling", body: "Mistakes happened in the field, during **packing and scanning**.", fix: "**Packing and scanning forms** made for mobile, so data is entered while the work happens." },
+      { title: "No digital record", body: "Nothing was recorded in detail, so nobody could **trace a return** from start to finish.", fix: "A **shared history** and **tracking by MO**. Every group sees the same record, and Admin monitors every flow in real time." }
     ],
     solution: "One app that covers the full return process. All six groups work in the same system and see the same history. Admin monitors every flow in real time from one dashboard.",
     features: [
-      { title: "Return forms", body: "Input forms that stay easy on desktop and on mobile." },
-      { title: "Packing and scanning", body: "Made for mobile, so workers can enter data while they pack and scan." },
-      { title: "Tracking by MO", body: "Tables that show where each return is, organised by MO." },
-      { title: "Shared history", body: "Every group sees the same history and the same data for every step." },
-      { title: "Admin dashboard", body: "Admin maintains each flow and can open any process." },
+      { title: "Return forms", body: "Input forms that stay easy on desktop and on mobile.", solves: [2] },
+      { title: "Packing and scanning", body: "Made for mobile, so workers can enter data while they pack and scan.", solves: [2] },
+      { title: "Tracking by MO", body: "Tables that show where each return is, organised by MO.", solves: [3] },
+      { title: "Shared history", body: "Every group sees the same history and the same data for every step.", solves: [1, 3] },
+      { title: "Admin dashboard", body: "Admin maintains each flow and can open any process.", solves: [3] },
       { title: "Light and dark mode", body: "Both modes, with the same navigation in each." }
+    ],
+    challenges: [
+      { challenge: "Six groups with different goals", response: "Requirements took about 40% of the effort. I confirmed each group's flow before designing." },
+      { challenge: "Flows that look similar but are not the same", response: "I drew each flow as a plain language flowchart and checked it with users." },
+      { challenge: "My first frontend build in a while", response: "I used AI agents to move faster and kept the components and interactions consistent myself." }
     ],
     myRole: [
       "Gathered requirements from six user groups, about 40% of the effort.",
@@ -123,21 +134,27 @@ export const projects = [
     team: "Me for UI/UX, one developer",
     status: "Deployed and in use",
     overview: "The LMS moves operator training, exams and skill records from Excel into one platform for Admin, Leader and Operator.",
+    owned: "I designed the full flow and the practical exam scheduler, continuing an existing design system.",
     problem: "Operator training ran on Excel files. The data was spread across files, learning depended on a PIC, and no history of an operator's progress was kept.",
     painPoints: [
-      { title: "Excel everywhere", body: "Training, exams and data management sat in separate files that were not centralised." },
-      { title: "Everything depends on the PIC", body: "Learning, practical training and exams all needed a PIC at every step." },
-      { title: "No history", body: "Only the Excel files existed, so nobody could see an operator's progress over time." },
-      { title: "Practical exams are hard to schedule", body: "Finding a time for each practical exam was hard to manage by hand." }
+      { title: "Excel everywhere", body: "Training, exams and data management sat in **separate Excel files** that were not centralised.", fix: "**Data management** in one place: modules, models, lines and users." },
+      { title: "Everything depends on the PIC", body: "Learning, practical training and exams all **needed a PIC** at every step.", fix: "**Online learning** with theory and practical exams, and an **automatic certificate**." },
+      { title: "No history", body: "Only the Excel files existed, so there was **no history** of an operator's progress over time.", fix: "A **history** of each user's activity, exam score, capability and certificate, and a **skill matrix** on the dashboard." },
+      { title: "Practical exams are hard to schedule", body: "Finding a time for each practical exam was **hard to manage by hand**.", fix: "A **scheduler** books practical exams inside the system." }
     ],
     solution: "One platform for data, learning, exams, certificates and history, with three aligned roles: Admin, Leader and Operator. A dashboard shows the skill matrix of each operator.",
     features: [
-      { title: "Data management", body: "Modules, models, lines and users in one place." },
-      { title: "Online learning and exams", body: "Learning with theory and practical exams." },
-      { title: "Practical exam scheduler", body: "Practical exams are scheduled in the system instead of by hand." },
-      { title: "Automatic certificate", body: "An online certificate is generated automatically." },
-      { title: "History", body: "Each user's activity, exam score, capability and certificate in one record." },
-      { title: "Skill matrix dashboard", body: "A summary and insight of the system, including every operator's skill matrix." }
+      { title: "Data management", body: "Modules, models, lines and users in one place.", solves: [1] },
+      { title: "Online learning and exams", body: "Learning with theory and practical exams.", solves: [2] },
+      { title: "Practical exam scheduler", body: "Practical exams are scheduled in the system instead of by hand.", solves: [4] },
+      { title: "Automatic certificate", body: "An online certificate is generated automatically.", solves: [2] },
+      { title: "History", body: "Each user's activity, exam score, capability and certificate in one record.", solves: [3] },
+      { title: "Skill matrix dashboard", body: "A summary and insight of the system, including every operator's skill matrix.", solves: [3] }
+    ],
+    challenges: [
+      { challenge: "Ambiguous requests", response: "I turned them into flowcharts with users until the flow was clear." },
+      { challenge: "An unfamiliar system flow", response: "I asked deeper questions to get the big picture before designing." },
+      { challenge: "Detailed calculations that needed confirmation from different users", response: "I confirmed each detail with the users involved." }
     ],
     myRole: [
       "Continued an existing design system and unfinished designs.",
@@ -173,7 +190,7 @@ export const projects = [
     overview: "A platform for recruiters to manage candidates, jobs, and placements.",
     problem: "Candidate details lived across spreadsheets, email, and a basic CRM. Reports took hours to prepare.",
     approach: "I spoke with 5 recruiters and 2 HR managers, reviewed their workflow, and prototyped the key tasks.",
-    outcome: "Delivered a 55+ screen Figma prototype and handoff, approved in one review.",
+    outcome: "Delivered a high-fidelity Figma prototype and handoff, approved in one review.",
     designThinking: [
       {
         stage: "01",
@@ -193,7 +210,7 @@ export const projects = [
       {
         stage: "04",
         title: "Prototype",
-        body: "I refined the candidate timeline and created a 55+ screen Figma prototype.",
+        body: "I refined the candidate timeline and created a high-fidelity Figma prototype.",
       },
       {
         stage: "05",

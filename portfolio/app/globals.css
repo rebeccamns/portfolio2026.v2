@@ -8,7 +8,7 @@
   /* Colors */
   --color-text-primary:    #000000;
   --color-text-secondary:  #555555;
-  --color-text-tertiary:   #888888;
+  --color-text-tertiary:   #767676;
   --color-background:      #FFFFFF;
   --color-background-secondary: #F7F7F7;
   --color-background-tertiary:  #E5E5E5;
@@ -16,7 +16,7 @@
   --color-accent-hover:    #111111;
   --color-border:          #E5E5E5;
   --color-border-light:    #E5E5E5;
-  --font-sans: "PP Neue Montreal", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-body), "Helvetica Neue", Arial, sans-serif;
 
   /* Status Colors */
   --color-success:        #111111;

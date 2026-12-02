@@ -1,27 +1,15 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
 import Reveal from "./Reveal";
+import ProjectVideo from "./ProjectVideo";
 const bold = (s) => s.split("**").map((t, i) => (i % 2 ? <strong key={i}>{t}</strong> : t));
 export default function ProjectCard({ p, i }) {
-  const par = useRef(null);
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-    let raf;
-    const f = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
-      const r = par.current.parentElement.getBoundingClientRect();
-      const d = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      par.current.style.transform = `translate3d(0,${Math.max(-1, Math.min(1, d)) * -10}px,0)`;
-    }); };
-    f(); addEventListener("scroll", f, { passive: true });
-    return () => { removeEventListener("scroll", f); cancelAnimationFrame(raf); };
-  }, []);
   return (
     <Reveal className={`work-row${p.slug === "return-china" ? " work-row--manufacturing" : ""}`}>
       <Link href={`/work/${p.slug}`} className="work-img" aria-label={p.title}>
-        <div ref={par} className="par">
+        <div className="par">
           {p.video ? (
-            <video src={p.video} poster={p.image} autoPlay muted loop playsInline aria-label={`${p.title} preview`} />
+            <ProjectVideo src={p.video} poster={p.image} autoPlay muted loop playsInline aria-label={`${p.title} preview`} />
           ) : (
             <img src={p.image} alt={p.title} loading="lazy" />
           )}
@@ -34,7 +22,7 @@ export default function ProjectCard({ p, i }) {
         </div>
         <h2>{p.title}</h2>
         <p>{bold(p.summary)}</p>
-        <Link href={`/work/${p.slug}`} className="unpack">Read the case study <i>→</i></Link>
+        <Link href={`/work/${p.slug}`} className="unpack">Read the case study <i>?</i></Link>
       </div>
     </Reveal>
   );

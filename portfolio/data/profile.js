@@ -1,9 +1,10 @@
 export const profile = {
   name: "Rebecca Mansjhur",
   tagline: "Junior product designer with software engineering background",
+  heroLine: "I design and build internal tools for factory teams. At OPPO I worked on three products, and two are already in use.",
   intro: [
-    "I’m a software engineering student and product designer. I overthink, so user don't have to.",
-    "All my experience in design thinking lead me not just to solve problem, but to think all possible way to make user comfortable.",
+    "I’m a software engineering student and product designer. I overthink, so users don't have to.",
+    "All my experience in design thinking leads me not just to solve problems, but to think through every possible way to make users comfortable.",
   ],
   location: "Banten, Indonesia",
   email: "rebeccamnsjh@gmail.com",
@@ -26,7 +27,7 @@ export const profile = {
       "Two are in use. The Return China frontend is complete and waits for a backend developer."
     ] },
     { period: "Feb 2025 – Feb 2026", role: "UI/UX Developer Intern", org: "PT Siaga Abdi Utama", points: [
-      "Designed 20+ high-fidelity screens and prototypes across mobile, web, and tablet, translating BRD into clear user flows.",
+      "Designed high-fidelity screens and prototypes across mobile, web, and tablet, translating BRD into clear user flows.",
       "Worked with stakeholders and developers to align user needs, technical feasibility, and business goals.",
       "Improved existing designs for usability and clarity, with structured documentation and QA validation." ] },
     { period: "2023 – 2024", role: "Coordinator Assistant", org: "Bersama Dalam Musik", points: ["Designed Instagram feed posts, visual backgrounds, and event posters for the organization's annual events."] },

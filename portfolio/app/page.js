@@ -7,8 +7,9 @@ export default function Home() {
     <div className="container">
       <header className="hero">
         <div>
-          <h1><span className="line"><span>Hi, I’m</span></span><span className="line"><span style={{ animationDelay: ".12s" }}>{profile.name.split(" ")[0]}</span></span></h1>
+          <h1><span className="line"><span>Hi, I’m</span></span><span className="line"><span style={{ animationDelay: ".05s" }}>{profile.name.split(" ")[0]}</span></span></h1>
           <p className="fade-late">{profile.tagline}</p>
+          <p className="hero-line fade-late">{profile.heroLine}</p>
         </div>
         <div className="hero-meta fade-late"><div><b className="dot" />Open to opportunities</div><div>{profile.location}</div><div><Clock /></div></div>
       </header>

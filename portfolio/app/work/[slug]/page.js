@@ -1,7 +1,21 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
 import Reveal from "@/components/Reveal";
+import ProjectVideo from "@/components/ProjectVideo";
+
+const highlight = (text, type) => text.split("**").map((part, index) => index % 2
+  ? type === "pain"
+    ? <mark className="cs-hl cs-hl--pain" key={index}>{part}</mark>
+    : <strong className={`cs-hl cs-hl--${type}`} key={index}>{part}</strong>
+  : part);
+
+const solvesLabel = (numbers) => {
+  if (!numbers?.length) return null;
+  const formatted = numbers.map((number) => String(number).padStart(2, "0"));
+  const list = formatted.length > 1 ? `${formatted.slice(0, -1).join(", ")} and ${formatted.at(-1)}` : formatted[0];
+  return `Solves pain point${formatted.length > 1 ? "s" : ""} ${list}`;
+};
 
 export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug }));
 export async function generateMetadata({ params }) {
@@ -32,6 +46,7 @@ export default async function Case({ params }) {
             <p className="cs-eyebrow"><span>{String(i + 1).padStart(2, "0")}</span> / Case study · {p.year}</p>
             <h1 className="cs-title">{p.title}</h1>
             <p className="cs-overview">{p.overview}</p>
+            {isNewCaseStudy && p.owned && <p className="cs-owned"><span>What I owned</span>{p.owned}</p>}
           </Reveal>
           <Reveal delay={100} className="cs-hero-aside">
             <dl className="cs-meta-strip">
@@ -46,7 +61,7 @@ export default async function Case({ params }) {
         </div>
         <Reveal delay={150} className="cs-cover-wrap">
           <figure className="cs-cover-figure">
-            {p.video ? <video className="cs-cover" src={p.video} poster={p.image} controls playsInline preload="metadata" aria-label={`${p.title} project video`} /> : <img className="cs-cover" src={p.image} alt={`${p.title} project presentation`} />}
+            {p.video ? <ProjectVideo className="cs-cover" src={p.video} poster={p.image} autoPlay muted loop playsInline preload="metadata" aria-label={`${p.title} project video`} /> : <img className="cs-cover" src={p.image} alt={`${p.title} project presentation`} />}
             <figcaption><span>Cover</span><span>{String(i + 1).padStart(2, "0")} — {p.year}</span></figcaption>
           </figure>
         </Reveal>
@@ -54,50 +69,81 @@ export default async function Case({ params }) {
 
       {isNewCaseStudy ? <>
         <section className="cs-section cs-content-section container-editorial">
-          <Reveal className="cs-content-header"><p className="cs-section-index">{nextSection()} <span>/</span> Problem</p></Reveal>
-          <div className="cs-content">
-            <Reveal><h2 className="cs-section-heading">Problem</h2><p className="cs-section-lead">{p.problem}</p></Reveal>
-            {p.painPoints && <div className="cs-subsection">
-              <h3 className="cs-subsection-heading">Pain points</h3>
-              <div className="cs-dt-steps" role="list">{p.painPoints.map((point, idx) => <Reveal key={point.title} delay={idx * 60}><div className="cs-dt-step" role="listitem"><div className="cs-dt-step-index"><span className="cs-dt-stage">{String(idx + 1).padStart(2, "0")}</span></div><div className="cs-dt-step-content"><h4 className="cs-dt-title">{point.title}</h4><p className="cs-dt-body">{point.body}</p></div></div></Reveal>)}</div>
+          <Reveal className="cs-content-header"><p className="cs-section-index">{nextSection()} <span>/</span> Problem and solution</p></Reveal>
+          <div className="cs-case-content">
+            <div className="cs-lead-grid">
+              <Reveal><h2 className="cs-section-heading">Problem</h2><p className="cs-section-lead">{p.problem}</p></Reveal>
+              <Reveal delay={60}><h2 className="cs-section-heading">Solution</h2><p className="cs-section-lead">{p.solution}</p></Reveal>
+            </div>
+            {p.painPoints && <div className="cs-pair-list">
+              <div className="cs-pair-head" aria-hidden="true"><span>Pain point</span><span>Solution</span></div>
+              {p.painPoints.map((point, idx) => <Reveal key={point.title} delay={idx * 60}>
+                <div className="cs-pair">
+                  <article className="cs-pair-cell cs-pair-cell--left">
+                    <span className="cs-pair-number">{String(idx + 1).padStart(2, "0")}</span>
+                    <h3>{point.title}</h3>
+                    <p>{highlight(point.body, "pain")}</p>
+                  </article>
+                  <span className="cs-pair-arrow" aria-hidden="true"></span>
+                  <article className="cs-pair-cell cs-pair-cell--right">
+                    <span className="cs-pair-number">{String(idx + 1).padStart(2, "0")}</span>
+                    <p>{highlight(point.fix, "fix")}</p>
+                  </article>
+                </div>
+              </Reveal>)}
             </div>}
           </div>
         </section>
 
-        <section className="cs-section cs-content-section container-editorial">
-          <Reveal className="cs-content-header"><p className="cs-section-index">{nextSection()} <span>/</span> Solution</p></Reveal>
-          <div className="cs-content">
-            <Reveal><h2 className="cs-section-heading">Solution</h2><p className="cs-section-lead">{p.solution}</p></Reveal>
-            {p.features && <div className="cs-subsection">
-              <h3 className="cs-subsection-heading">Features</h3>
-              <div className="cs-feature-grid">{p.features.map((feature, idx) => <Reveal key={feature.title} delay={idx * 50}><article className="cs-feature"><h4>{feature.title}</h4><p>{feature.body}</p></article></Reveal>)}</div>
-            </div>}
+        {p.features && <section className="cs-section cs-content-section container-editorial">
+          <Reveal className="cs-content-header"><p className="cs-section-index">{nextSection()} <span>/</span> Features</p></Reveal>
+          <div className="cs-case-content">
+            <Reveal><h2 className="cs-section-heading">Features</h2></Reveal>
+            <div className="cs-feature-grid">
+              {p.features.map((feature, idx) => <Reveal key={feature.title} delay={idx * 50}><article className="cs-feature"><h3>{feature.title}</h3><p>{feature.body}</p>{solvesLabel(feature.solves) && <span className="cs-feature-solves">{solvesLabel(feature.solves)}</span>}</article></Reveal>)}
+            </div>
           </div>
-        </section>
+        </section>}
 
         {p.screens && <section className="cs-section cs-content-section container-editorial">
           <Reveal className="cs-content-header"><p className="cs-section-index">{nextSection()} <span>/</span> Screens</p></Reveal>
-          <div className="cs-content"><Reveal><h2 className="cs-section-heading">Screens</h2></Reveal><div className="cs-screen-grid">{p.screens.map((screen, idx) => <Reveal key={screen.src} delay={idx * 60}><figure className="cs-screen"><img src={screen.src} alt={screen.alt} loading="lazy" /><figcaption>{screen.caption}</figcaption></figure></Reveal>)}</div></div>
+          <div className="cs-case-content"><Reveal><h2 className="cs-section-heading">Screens</h2></Reveal><div className="cs-screen-grid">{p.screens.map((screen, idx) => <Reveal key={screen.src} delay={idx * 60}><figure className="cs-screen"><img src={screen.src} alt={screen.alt} loading="lazy" /><figcaption>{screen.caption}</figcaption></figure></Reveal>)}</div></div>
+        </section>}
+
+        {p.decisions && <section className="cs-section cs-content-section container-editorial">
+          <Reveal className="cs-content-header"><p className="cs-section-index">{nextSection()} <span>/</span> Design decisions</p></Reveal>
+          <div className="cs-case-content"><Reveal><h2 className="cs-section-heading">Design decisions</h2></Reveal><div className="cs-decisions">{p.decisions.map((decision, idx) => <Reveal key={decision.label} delay={idx * 60}><div className="cs-decision"><span className="cs-decision-num">{String(idx + 1).padStart(2, "0")}</span><div><h3 className="cs-decision-label">{decision.label}</h3><p className="cs-decision-desc">{decision.description}</p>{decision.tradeoff && <p className="cs-tradeoff"><span>What I gave up</span>{decision.tradeoff}</p>}</div></div></Reveal>)}</div></div>
+        </section>}
+
+        {p.challenges && <section className="cs-section cs-content-section container-editorial">
+          <Reveal className="cs-content-header"><p className="cs-section-index">{nextSection()} <span>/</span> Challenges</p></Reveal>
+          <div className="cs-case-content">
+            <Reveal><h2 className="cs-section-heading">Challenges</h2></Reveal>
+            <div className="cs-pair-list">
+              <div className="cs-pair-head" aria-hidden="true"><span>Challenge</span><span>How I handled it</span></div>
+              {p.challenges.map((item, idx) => <Reveal key={item.challenge} delay={idx * 60}>
+                <div className="cs-pair cs-pair--soft">
+                  <article className="cs-pair-cell cs-pair-cell--left"><span className="cs-pair-number">{String(idx + 1).padStart(2, "0")}</span><p>{item.challenge}</p></article>
+                  <span className="cs-pair-arrow" aria-hidden="true"></span>
+                  <article className="cs-pair-cell cs-pair-cell--right"><span className="cs-pair-number">{String(idx + 1).padStart(2, "0")}</span><p>{item.response}</p></article>
+                </div>
+              </Reveal>)}
+            </div>
+          </div>
         </section>}
 
         <section className="cs-section cs-content-section container-editorial">
           <Reveal className="cs-content-header"><p className="cs-section-index">{nextSection()} <span>/</span> My role</p></Reveal>
-          <div className="cs-content">
+          <div className="cs-case-content">
             <Reveal><h2 className="cs-section-heading">My role</h2><ol className="cs-role-list">{p.myRole?.map((item) => <li key={item}>{item}</li>)}</ol></Reveal>
             {p.collaboration && <div className="cs-subsection"><h3 className="cs-subsection-heading">How we worked</h3><div className="cs-collaboration-grid">{p.collaboration.map((item, idx) => <Reveal key={item.title} delay={idx * 60}><div className="cs-collaboration-item"><h4>{item.title}</h4><p>{item.body}</p></div></Reveal>)}</div></div>}
           </div>
         </section>
 
-        {p.decisions && <section className="cs-section cs-content-section container-editorial">
-          <Reveal className="cs-content-header"><p className="cs-section-index">{nextSection()} <span>/</span> Design decisions</p></Reveal>
-          <div className="cs-content"><Reveal><h2 className="cs-section-heading">Design decisions</h2></Reveal><div className="cs-decisions">{p.decisions.map((decision, idx) => <Reveal key={decision.label} delay={idx * 60}><div className="cs-decision"><span className="cs-decision-num">{String(idx + 1).padStart(2, "0")}</span><div><h3 className="cs-decision-label">{decision.label}</h3><p className="cs-decision-desc">{decision.description}</p></div></div></Reveal>)}</div></div>
-        </section>}
-
         <section className="cs-section cs-content-section container-editorial">
           <Reveal className="cs-content-header"><p className="cs-section-index">{nextSection()} <span>/</span> Outcome</p></Reveal>
-          <div className="cs-content"><Reveal><h2 className="cs-section-heading">Outcome</h2><p className="cs-section-lead">{p.outcome}</p></Reveal>{p.reflection && <div className="cs-subsection"><Reveal><h2 className="cs-section-heading">Reflection</h2><p className="cs-reflection-body">{p.reflection}</p></Reveal></div>}</div>
-        </section>
-      </> : <>
+          <div className="cs-case-content"><Reveal><h2 className="cs-section-heading">Outcome</h2><p className="cs-section-lead">{p.outcome}</p></Reveal>{p.reflection && <div className="cs-subsection"><Reveal><h2 className="cs-section-heading">Reflection</h2><p className="cs-reflection-body">{p.reflection}</p></Reveal></div>}</div>
+        </section>      </> : <>
         <section className="cs-section cs-story container-editorial" aria-label="Project story">
           <p className="cs-section-index">{nextSection()} <span>/</span> Project story</p>
           <div className="cs-story-grid"><Reveal className="cs-story-item"><h2 className="cs-story-heading">Problem</h2><p className="cs-story-body">{p.problem}</p></Reveal><Reveal className="cs-story-item" delay={90}><h2 className="cs-story-heading">Approach</h2><p className="cs-story-body">{p.approach}</p></Reveal><Reveal className="cs-story-item cs-story-item--outcome" delay={160}><span className="cs-outcome-mark" aria-hidden="true">↗</span><div><h2 className="cs-story-heading">Outcome</h2><p className="cs-story-body">{p.outcome}</p></div></Reveal></div>
