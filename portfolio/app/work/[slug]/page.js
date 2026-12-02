@@ -207,6 +207,7 @@ export default async function Case({ params }) {
                 </div>
               </Reveal>
               {item.doubt && <p className="cs-tradeoff cs-support"><span>My doubt</span>{item.doubt}</p>}
+              {item.tradeoff && <p className="cs-tradeoff cs-support"><span>What I gave up</span>{item.tradeoff}</p>}
               {item.screen && <figure className="cs-screen cs-feedback-screen"><img src={item.screen.src} alt={item.screen.alt} loading="lazy" /><figcaption>{item.screen.caption}</figcaption></figure>}
             </div>)}
           </div>

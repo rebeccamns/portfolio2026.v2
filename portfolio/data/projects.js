@@ -105,8 +105,9 @@ export const projects = [
         hook: "HOD said: one focus, no scrolling.",
         feedback: "The leader dashboard should highlight only one thing, keep unrelated information in other tabs, and fit without scrolling.",
         doubt: "I had already designed a dashboard I thought was insightful enough. After this feedback I doubted the redesign, because the page would feel plain, with less information to fill it.",
-        change: "The leader dashboard is split into tabs. Inspection Rate and Papercard each have their own tab.",
-        screen: { src: "/images/dm-leader-dashboard.png", alt: "Leader dashboard with two tabs, Inspection Rate and Papercard. The Inspection Rate tab shows four target cards, a trend chart and an OK and NG table", caption: "Leader dashboard after the change. The Inspection Rate tab is the main focus, and Papercard has its own tab." }
+        change: "I followed the HOD. The leader dashboard is split into tabs, so Inspection Rate has its own tab and Papercard has another. To cover the white space, I made the trend chart larger.",
+        tradeoff: "The chart is now long. I still think it is a good choice, because the Detail OK / NG table can show many rows and the chart keeps the page balanced next to it.",
+        screen: { src: "/images/dm-leader-dashboard.png", alt: "Leader dashboard with two tabs, Inspection Rate and Papercard. The Inspection Rate tab shows four target cards, a trend chart and an OK and NG table", caption: "Leader dashboard after the change. The Inspection Rate tab is the main focus, and the larger chart fills the space." }
       }
     ],
     outcome: "Deployed and in use by about 80 users. Papercard filling, meetings, attendance, documentation, problem tracking and dashboards now all run in the app. Delivered from mid October to the end of November.",
