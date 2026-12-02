@@ -157,26 +157,38 @@ export default async function Case({ params }) {
               </Reveal>
             </div>
 
-            <div className="cs-subsection">
-              <h3 className="cs-subsection-heading">Why the buttons look this way</h3>
-              <div className="cs-iteration-buttons">
-                {p.iteration.buttons.map((button, idx) => <Reveal key={button.label}>
-                  <article className={`cs-iteration-button cs-iteration-button--${idx === 0 ? "safe" : "change"}`}>
-                    <span className="cs-iteration-button-dot" aria-hidden="true"></span>
-                    <h3 className="cs-hook cs-hook--sm">{button.label}</h3>
-                    <p className="cs-support">{button.reason}</p>
-                  </article>
-                </Reveal>)}
+            <div className="cs-screen-grid cs-screen-grid--iteration">
+              {p.iteration.screens.slice(0, 2).map((screen, idx) => <Reveal key={screen.src} delay={idx * 60}>
+                <figure className={`cs-screen cs-iteration-screen cs-iteration-screen--${idx === 0 ? "before" : "after"}`}>
+                  <span className="cs-iteration-screen-label">{idx === 0 ? "Before" : "After"}</span>
+                  <div className="cs-iteration-screen-frame"><img src={screen.src} alt={screen.alt} loading="lazy" /></div>
+                  <figcaption className="cs-support">{screen.caption}</figcaption>
+                </figure>
+              </Reveal>)}
+              <Reveal className="cs-iteration-safeguard">
+                <figure className="cs-screen cs-iteration-screen cs-iteration-screen--safeguard">
+                  <span className="cs-iteration-screen-label">The safeguard</span>
+                  <div className="cs-iteration-screen-frame"><img src={p.iteration.screens[2].src} alt={p.iteration.screens[2].alt} loading="lazy" /></div>
+                  <figcaption className="cs-support">{p.iteration.screens[2].caption}</figcaption>
+                </figure>
+              </Reveal>
+              <div className="cs-iteration-button-column">
+                <h3 className="cs-iteration-screen-label">Why the buttons look this way</h3>
+                <div className="cs-iteration-buttons">
+                  {p.iteration.buttons.map((button, idx) => <Reveal key={button.label}>
+                    <article className={`cs-iteration-button cs-iteration-button--${idx === 0 ? "safe" : "change"}`}>
+                      <span className="cs-iteration-button-dot" aria-hidden="true"></span>
+                      <h3 className="cs-hook cs-hook--sm">{button.label}</h3>
+                      <p className="cs-support">{button.reason}</p>
+                    </article>
+                  </Reveal>)}
+                </div>
               </div>
             </div>
 
-            <div className="cs-screen-grid cs-screen-grid--iteration">
-              {p.iteration.screens.map((screen, idx) => <Reveal key={screen.src} delay={idx * 60}>
-                <figure className={`cs-screen${idx === 0 ? " cs-screen--before" : ""}`}><img src={screen.src} alt={screen.alt} loading="lazy" /><figcaption>{screen.caption}</figcaption></figure>
-              </Reveal>)}
-            </div>
 
             <div className="cs-iteration-support">
+              <div className="cs-iteration-feedback-divider" />
               <div><h3>Feedback</h3><p className="cs-support">{p.iteration.feedback}</p></div>
               <div><h3>The problem</h3><p className="cs-support">{p.iteration.problem}</p></div>
               <div><h3>What I proposed</h3><p className="cs-support">{p.iteration.change}</p></div>

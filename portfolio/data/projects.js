@@ -25,10 +25,10 @@ export const projects = [
     overview: "Daily Management (DM) moved the daily meeting, the papercard and the problem analysis from Excel into one system.",
     owned: "I designed the screens and the multi-role dashboard, and built the frontend with one teammate.",
     evidence: [
-      { value: "About 80", label: "users in the app, mostly DM members who represent their lines" },
+      { value: "80+", label: "Users in the app" },
       { value: "5", label: "roles: admin, leader, member, supervisor and HOD" },
       { value: "5", label: "official review meetings, each adding features" },
-      { value: "Almost 10", label: "versions, from small to mid updates" }
+      { value: "10+", label: "versions, from small to mid updates" }
     ],
     problem: "The DM meeting ran on Excel files that were not in one place. Nobody could see the full DM flow, from preparing the meeting to closing the problem afterwards.",
     painPoints: [
@@ -88,9 +88,9 @@ export const projects = [
       ],
       tradeoff: "Switching now takes one extra step. I accepted that because deleting a flowchart by mistake costs more.",
       screens: [
-        { src: "/images/dm-flowchart-before.png", alt: "DM document list with the Add menu open, showing two options: Upload image and Create board", caption: "Before: the type is chosen when the document is created, from the Add menu. Options: Upload image, Create board." },
-        { src: "/images/dm-flowchart-editor.png", alt: "DM document editor with the Flowchart section showing two buttons: Create board and Upload image", caption: "After: the type is chosen inside the document editor. Buttons: Create board, Upload image." },
-        { src: "/images/dm-flowchart-confirm.png", alt: "Confirmation modal asking to change the flowchart type, with buttons Cancel, Create new document and Change anyway", caption: "After: confirmation before switching. The text says the old board will be replaced with an image, unsaved changes are saved first, and that creating a new document keeps both versions." }
+        { src: "/images/dm-flowchart-before.png", alt: "DM document list with the Add menu open, showing two options: Upload image and Create board", caption: "Type chosen when creating the document, from the Add menu." },
+        { src: "/images/dm-flowchart-editor.png", alt: "DM document editor with the Flowchart section showing two buttons: Create board and Upload image", caption: "Type chosen inside the editor. After saving, it can be switched." },
+        { src: "/images/dm-flowchart-confirm.png", alt: "Confirmation modal asking to change the flowchart type, with buttons Cancel, Create new document and Change anyway", caption: "Confirmation before switching. Create new document keeps both versions. Change anyway deletes the old flowchart." }
       ]
     },
     feedbackLoops: [
@@ -174,7 +174,7 @@ export const projects = [
     title: "Manpower Management System",
     summary: "A learning platform that moved operator training, exams and records from Excel into one system for three roles.",
     tags: ["Product Design", "UX Strategy", "Workflow Design"],
-    image: "/images/manpower-management-system.png",
+    image: "/images/manpower-management-system.jpg",
     role: "UI/UX Design",
     company: "OPPO Manufacturing Indonesia",
     year: "2026",
