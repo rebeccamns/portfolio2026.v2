@@ -20,7 +20,11 @@ export const profile = {
     Tools: ["Power BI", "Git / GitHub", "Notion"],
   },
   experience: [
-    { period: "2026", role: "Product Designer Intern", org: "OPPO Manufacturing Indonesia", points: ["Designing internal manufacturing and operations products, covering both UI design to Frontend."] },
+    { period: "Jul to Dec 2026", role: "UI/UX Developer Intern", org: "OPPO Manufacturing Indonesia", points: [
+      "Designed internal manufacturing products from research and flowcharts to frontend in Next.js.",
+      "Worked with developers on three products: Daily Management System, Return China and Manpower Management System.",
+      "Two are in use. The Return China frontend is complete and waits for a backend developer."
+    ] },
     { period: "Feb 2025 – Feb 2026", role: "UI/UX Developer Intern", org: "PT Siaga Abdi Utama", points: [
       "Designed 20+ high-fidelity screens and prototypes across mobile, web, and tablet, translating BRD into clear user flows.",
       "Worked with stakeholders and developers to align user needs, technical feasibility, and business goals.",

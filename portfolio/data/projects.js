@@ -1,121 +1,164 @@
 // ADD A PROJECT = add one object here. The home page, case-study page and URL are generated automatically.
 // Put the cover image in /public/images/ and match the filename below.
 //
-// DESIGN THINKING SECTIONS — fill in each field:
-//   overview   : 1–2 sentence project description shown at the top of the case study
-//   problem    : who the users are and what pain point existed
-//   approach   : your process — research, ideate, prototype
-//   outcome    : what shipped, metrics, learnings
-//   designThinking: array of { stage, emoji, title, body } — the 5 DT stages
-//   keyDecisions  : array of { label, description } — 2–4 pivotal choices
-//   reflection    : honest personal takeaway
+// CASE STUDY FIELDS:
+//   overview, problem, painPoints, solution, features : project story and user needs
+//   team, status, duration                           : project context
+//   myRole, collaboration, decisions                 : contribution and process
+//   screens (optional)                               : array of { src, alt, caption }
+//   outcome, reflection                              : result and personal takeaway
+// Older projects may continue to use approach, designThinking and keyDecisions.
 export const projects = [
   {
-    slug: "e-learning-application",
-    title: "E-Learning Application",
-    summary: "I turn complex workflows into clear screens people can use, even without much tech experience.",
-    tags: ["Product Design", "UX Strategy", "Workflow Design"],
-    image: "/images/e-learning-application.png",
-    role: "UI/UX Designer Intern",
+    slug: "daily-management-system",
+    title: "Daily Management System",
+    summary: "One system for the daily management meeting: papercard, face scan attendance, 5Why with an AI bot, and a dashboard for every role.",
+    tags: ["Product Design", "Frontend Development", "Dashboard"],
+    image: "/images/daily-management-system.png",
+    role: "UI/UX and Frontend",
     company: "OPPO Manufacturing Indonesia",
     year: "2026",
-    duration: "3 months",
-    overview:
-      "A training platform for factory teams to find lessons, track progress, and manage certifications.",
-    problem:
-      "Training was spread across manuals, messages, and spreadsheets. It was hard to find lessons and track who was certified.",
-    approach:
-      "I explored the problem with empathy, then shaped and refined the flows as I learned more. User needs, design thinking, and developer input guided each decision. I reused the existing design system.",
-    outcome:
-      "Designed 40+ screens for lessons, quizzes, onboarding, and trainer tools, using familiar patterns to make each step easy to follow.",
-    designThinking: [
-      {
-        stage: "01",
-        title: "Empathise",
-        body: "I considered users’ daily tasks and comfort with technology.",
-      },
-      {
-        stage: "02",
-        title: "Make sense of the request",
-        body: "I broke down unclear requests into user needs and simple steps.",
-      },
-      {
-        stage: "03",
-        title: "Iterate with the team",
-        body: "I refined the flows as I learned more and discussed what was practical with developers.",
-      },
+    duration: "6 weeks",
+    team: "UI/UX and frontend with one teammate, plus a backend developer",
+    status: "Deployed and in use",
+    overview: "Daily Management (DM) moved the daily meeting, the papercard and the problem analysis from Excel into one system.",
+    problem: "The DM meeting ran on Excel files that were not in one place. Nobody could see the full DM flow, from preparing the meeting to closing the problem afterwards.",
+    painPoints: [
+      { title: "Papercards and meetings in Excel", body: "Each team kept its own file. Updates were slow and the standard was hard to check." },
+      { title: "Attendance not tracked", body: "There was no record of who joined the meeting, from which department, or for how long." },
+      { title: "No view of the whole flow", body: "Pre-event, during-event and post-event steps lived in separate places, so the numbers could not be matched with the standard." },
+      { title: "Abnormal issues got lost", body: "Problems found on the line had no single place to be logged, assigned to a PIC and closed with a solution." }
     ],
-    keyDecisions: [
-      {
-        label: "Make the next action clear",
-        description:
-          "I turned complex requests into simple, clear steps.",
-      },
-      {
-        label: "Use familiar patterns",
-        description:
-          "I used the existing design system, not a new one.",
-      },
-      {
-        label: "Balance user needs with feasibility",
-        description:
-          "I balanced user needs with developer feedback and build constraints.",
-      },
+    solution: "One end-to-end system that follows the DM flow from pre-event to post-event. Every problem is recorded, assigned to a PIC and closed with a solution, so the same mistake is easier to prevent next time.",
+    features: [
+      { title: "Real-time papercard", body: "Fill it on any device. It records in real time and can be updated through PDCA." },
+      { title: "Face scan attendance", body: "Attendance, department and meeting duration are captured without a manual sign-in." },
+      { title: "Meeting summary", body: "The summary and the unsolved problems are written in the same place as the meeting." },
+      { title: "5Why and PDCA with an AI bot", body: "The bot suggests root causes, so the analysis starts from a draft instead of a blank page." },
+      { title: "In-app flowchart board", body: "Teams map the process without leaving the system." },
+      { title: "Insightful dashboard", body: "Built for several roles, each with a different goal." }
     ],
-    reflection:
-      "I use empathy, design thinking, and developer input to make complex work easier to use and build.",
+    myRole: [
+      "Designed the screens and built the frontend with one teammate.",
+      "Designed the dashboard for multiple roles.",
+      "Worked with the backend developer through Git.",
+      "Delivered a broad scope in six weeks."
+    ],
+    collaboration: [
+      { title: "Design and frontend together", body: "I designed the screens and built them with one teammate, so design and code stayed in the same conversation." },
+      { title: "Backend through Git", body: "The backend developer and I worked in the same repository. I learned to pull, push, merge and resolve conflicts." },
+      { title: "Many iterations", body: "The scope was broad and the deadline short, so the design changed many times. Everyone on the team was a team player, which kept the result solid." }
+    ],
+    decisions: [
+      { label: "One system for the whole DM flow", description: "The pain came from the flow being split across files. I organised the product around the pre-event, during-event and post-event steps, so a record made in one step feeds the next." },
+      { label: "Face scan for attendance", description: "Manual attendance was the reason nobody tracked it. A face scan records who joined, from which department and for how long, with no extra step." },
+      { label: "A papercard that updates with PDCA", description: "The papercard has to work on any device and stay flexible, so teams can change it as their PDCA changes." },
+      { label: "The AI suggests, the user decides", description: "In 5Why the bot proposes root causes. The PIC still confirms the cause and records the solution." },
+      { label: "Flowchart board inside the app", description: "Mapping a process in another tool breaks the flow of a meeting. The board keeps it inside the system." },
+      { label: "A dashboard for each role", description: "The roles have different goals, so each role sees its own view instead of one view for everyone." }
+    ],
+    outcome: "Deployed and in use. Delivered from mid October to the end of November.",
+    reflection: "This project taught me the most. I learned how designers and developers share one codebase, how to build a dashboard that is insightful instead of just full of numbers, and how Git works when several people push to the same repository."
   },
   {
-    slug: "manufacturing-workflow-system",
-    title: "Manufacturing Workflow Management System",
-    summary: "Designed and built web and mobile tools for production tracking, materials, and quality checks.",
-    tags: ["Frontend Development", "Product Design", "UX Strategy"],
-    image: "/images/manufacturing-workflow-system.png",
+    slug: "return-china",
+    title: "Return China",
+    summary: "One app and one record for the cross-border material return process, designed and built for six user groups.",
+    tags: ["Product Design", "Frontend Development", "Workflow Design"],
+    image: "/images/return-china.png",
     video: "/videos/rc-web.mp4",
-    role: "UI/UX Designer Intern",
+    role: "UI/UX and Frontend",
     company: "OPPO Manufacturing Indonesia",
     year: "2026",
-    duration: "4 months",
-    overview: "Web and mobile tools for production status, materials, and quality checks.",
-    problem: "Teams tracked orders, materials, and quality issues in separate systems. Updates were hard to share.",
-    approach: "I mapped handoffs, designed a status layer over the existing ERP, then built responsive screens and React components.",
-    outcome: "Delivered 14 workflows across web and mobile. Supervisors reported fewer status-check calls during the pilot.",
-    designThinking: [
-      {
-        stage: "01",
-        title: "Understand the work",
-        body: "I observed production teams and mapped where updates and handoffs broke down.",
-      },
-      {
-        stage: "02",
-        title: "Focus the problem",
-        body: "Current system caused too many human error and the flow are untrackable.",
-      },
-      {
-        stage: "03",
-        title: "Find a practical fix",
-        body: "A digitalisation of current manual flow to reduce human error and track all flow in real-time.",
-      },
-      {
-        stage: "04",
-        title: "Design and build",
-        body: "I designed simple web and mobile screens, then refined the status timeline in React.",
-      },
+    duration: "1 month",
+    team: "Me for design and frontend, a backend developer still to join",
+    status: "Design and frontend done, backend pending",
+    overview: "Return China replaced a manual return process across six user groups with one app and one shared record.",
+    problem: "Returning material to China passes through many divisions. It was handled by hand, mistakes happened in the field, and no digital record showed what had happened.",
+    painPoints: [
+      { title: "Many divisions, one flow", body: "A return crosses six user groups: PMC, Warehouse, IQC, Return staff, Exim and Admin. Each handled its own part." },
+      { title: "Manual handling", body: "Mistakes happened in the field, during packing and scanning." },
+      { title: "No digital record", body: "Nothing was recorded in detail, so nobody could trace a return from start to finish." }
     ],
-    keyDecisions: [
-      {
-        label: "Straightforward and simple",
-        description:
-          "I design each flow focus on their own task. To reduce cognitive load, I remove all unnecessary information, components, and data to help user understand their tasks better.",
-      },
-      {
-        label: "Mobile-first for floor workers",
-        description:
-          "I designed mobile screens for floor teams and desktop views for supervisors.",
-      },
+    solution: "One app that covers the full return process. All six groups work in the same system and see the same history. Admin monitors every flow in real time from one dashboard.",
+    features: [
+      { title: "Return forms", body: "Input forms that stay easy on desktop and on mobile." },
+      { title: "Packing and scanning", body: "Made for mobile, so workers can enter data while they pack and scan." },
+      { title: "Tracking by MO", body: "Tables that show where each return is, organised by MO." },
+      { title: "Shared history", body: "Every group sees the same history and the same data for every step." },
+      { title: "Admin dashboard", body: "Admin maintains each flow and can open any process." },
+      { title: "Light and dark mode", body: "Both modes, with the same navigation in each." }
     ],
-    reflection:
-      "Building the interface helped me balance user needs with what developers could build.",
+    myRole: [
+      "Gathered requirements from six user groups, about 40% of the effort.",
+      "Designed insightful tables and the flow monitoring system.",
+      "Designed desktop and mobile forms for packing and scanning.",
+      "Built both the UI frames and the interactive frontend with Next.js, React and Tailwind CSS."
+    ],
+    collaboration: [
+      { title: "Six groups, six sets of goals", body: "Each group had different goals and a flow that looked similar to the others but was not. I spent about 40% of the project on requirements before designing." },
+      { title: "Flowcharts in plain language", body: "I drew each flow as a simple flowchart, so users could confirm it without technical knowledge." },
+      { title: "A handover for the backend", body: "The backend still needs a developer. I prepared application documentation and flowcharts so that person can continue." }
+    ],
+    decisions: [
+      { label: "Requirements before screens", description: "Similar flows across departments confused the UX. I confirmed each group's flow first, then designed." },
+      { label: "Each screen serves one task", description: "I removed the information, components and data a user does not need for that task, so the screen is easier to understand." },
+      { label: "Mobile for the floor, desktop for the rest", description: "Packing and scanning happen on the floor, so I designed those forms for mobile. Supervisors and admin get desktop views." },
+      { label: "One shared history", description: "Six groups enter data at different steps. One history shows everyone the same record, so nobody has to ask another division what happened." },
+      { label: "Tables that follow the MO", description: "Users track a return by MO, so the tables are organised the same way." }
+    ],
+    outcome: "Design and frontend are complete. The app is not live yet because it is waiting for a backend developer. Built from mid September to mid October.",
+    reflection: "This was my first frontend build in a while. I used AI agents to move faster and kept component design and interaction consistent myself. It taught me to be detailed, to explain a flow in plain language, and to document an app so someone else can continue it."
+  },
+  {
+    slug: "manpower-management-system",
+    title: "Manpower Management System",
+    summary: "A learning platform that moved operator training, exams and records from Excel into one system for three roles.",
+    tags: ["Product Design", "UX Strategy", "Workflow Design"],
+    image: "/images/manpower-management-system.png",
+    role: "UI/UX Design",
+    company: "OPPO Manufacturing Indonesia",
+    year: "2026",
+    duration: "July to mid September",
+    team: "Me for UI/UX, one developer",
+    status: "Deployed and in use",
+    overview: "The LMS moves operator training, exams and skill records from Excel into one platform for Admin, Leader and Operator.",
+    problem: "Operator training ran on Excel files. The data was spread across files, learning depended on a PIC, and no history of an operator's progress was kept.",
+    painPoints: [
+      { title: "Excel everywhere", body: "Training, exams and data management sat in separate files that were not centralised." },
+      { title: "Everything depends on the PIC", body: "Learning, practical training and exams all needed a PIC at every step." },
+      { title: "No history", body: "Only the Excel files existed, so nobody could see an operator's progress over time." },
+      { title: "Practical exams are hard to schedule", body: "Finding a time for each practical exam was hard to manage by hand." }
+    ],
+    solution: "One platform for data, learning, exams, certificates and history, with three aligned roles: Admin, Leader and Operator. A dashboard shows the skill matrix of each operator.",
+    features: [
+      { title: "Data management", body: "Modules, models, lines and users in one place." },
+      { title: "Online learning and exams", body: "Learning with theory and practical exams." },
+      { title: "Practical exam scheduler", body: "Practical exams are scheduled in the system instead of by hand." },
+      { title: "Automatic certificate", body: "An online certificate is generated automatically." },
+      { title: "History", body: "Each user's activity, exam score, capability and certificate in one record." },
+      { title: "Skill matrix dashboard", body: "A summary and insight of the system, including every operator's skill matrix." }
+    ],
+    myRole: [
+      "Continued an existing design system and unfinished designs.",
+      "Turned unclear requests into flowcharts with users.",
+      "Designed the full flow: data, learning, exams, history and dashboard.",
+      "Designed the practical exam scheduler."
+    ],
+    collaboration: [
+      { title: "One designer, one developer", body: "I designed and the developer built it. It is deployed and in use." },
+      { title: "Continuing someone else's work", body: "I took over a design system and half-finished screens from the previous UI/UX and kept the product consistent." },
+      { title: "Confirming with users", body: "The requests were ambiguous and the calculations needed confirmation from different users. I kept asking until the whole flow was clear." }
+    ],
+    decisions: [
+      { label: "Flowchart before screens", description: "I drew the flow with users first, so unclear requests became steps we both agreed on." },
+      { label: "Build on the existing design system", description: "The project was already half designed. Continuing it kept the product consistent." },
+      { label: "Three roles, one flow", description: "Admin, Leader and Operator see different screens inside one connected flow, so each role does its job without extra steps." },
+      { label: "A scheduler for practical exams", description: "Exam time was hard to find, so the system handles the scheduling." },
+      { label: "A skill matrix on the dashboard", description: "Leaders need to know who can do what. The dashboard shows each operator's skills at a glance." }
+    ],
+    outcome: "Deployed and in use. Designed from July to mid September, alongside my other projects.",
+    reflection: "Ambiguous requests taught me to ask until the whole flow is clear. I also learned to draw a flowchart before drawing screens, and to stay patient with users."
   },
   {
     slug: "hiring-management-system",

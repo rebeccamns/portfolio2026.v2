@@ -17,7 +17,7 @@ export default function ProjectCard({ p, i }) {
     return () => { removeEventListener("scroll", f); cancelAnimationFrame(raf); };
   }, []);
   return (
-    <Reveal className={`work-row${p.slug === "manufacturing-workflow-system" ? " work-row--manufacturing" : ""}`}>
+    <Reveal className={`work-row${p.slug === "return-china" ? " work-row--manufacturing" : ""}`}>
       <Link href={`/work/${p.slug}`} className="work-img" aria-label={p.title}>
         <div ref={par} className="par">
           {p.video ? (
@@ -34,7 +34,7 @@ export default function ProjectCard({ p, i }) {
         </div>
         <h2>{p.title}</h2>
         <p>{bold(p.summary)}</p>
-        <Link href={`/work/${p.slug}`} className="unpack">Unpack the thinking behind it <i>→</i></Link>
+        <Link href={`/work/${p.slug}`} className="unpack">Read the case study <i>→</i></Link>
       </div>
     </Reveal>
   );
