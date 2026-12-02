@@ -24,6 +24,12 @@ export const projects = [
     status: "Deployed and in use",
     overview: "Daily Management (DM) moved the daily meeting, the papercard and the problem analysis from Excel into one system.",
     owned: "I designed the screens and the multi-role dashboard, and built the frontend with one teammate.",
+    evidence: [
+      { value: "About 80", label: "users in the app, mostly DM members who represent their lines" },
+      { value: "5", label: "roles: admin, leader, member, supervisor and HOD" },
+      { value: "5", label: "official review meetings, each adding features" },
+      { value: "Almost 10", label: "versions, from small to mid updates" }
+    ],
     problem: "The DM meeting ran on Excel files that were not in one place. Nobody could see the full DM flow, from preparing the meeting to closing the problem afterwards.",
     painPoints: [
       { title: "Papercards and meetings in Excel", body: "Each team kept its own **Excel file**. Updates were slow and the standard was hard to check.", fix: "**Online papercard** on any device, in real time, updated through PDCA." },
@@ -45,7 +51,7 @@ export const projects = [
     ],
     myRole: [
       "Designed the screens and built the frontend with one teammate.",
-      "Designed the dashboard for multiple roles.",
+      "Designed the dashboard and the role views: 16 menus for admin, 7 for leader and 6 for member.",
       "Worked with the backend developer through Git.",
       "Delivered a broad scope in six weeks."
     ],
@@ -62,7 +68,48 @@ export const projects = [
       { label: "Flowchart board inside the app", description: "Mapping a process in another tool breaks the flow of a meeting. The board keeps it inside the system." },
       { label: "A dashboard for each role", description: "The roles have different goals, so each role sees its own view instead of one view for everyone." }
     ],
-    outcome: "Deployed and in use. Delivered from mid October to the end of November.",
+    iteration: {
+      title: "A flowchart type you can change later",
+      hook: "Users could not change their flowchart type after publishing. Now they can.",
+      beforeShort: "Pick the type on day one. Stuck with it after publishing.",
+      afterShort: "Pick it in the edit page. Switch any time.",
+      riskShort: "One wrong click could delete someone's work.",
+      safeguardShort: "A confirmation modal first. Keep both, or change with consent.",
+      problem: "In the first version, users chose the flowchart type, a board or an uploaded image, when they created the document. After publishing, they could only edit in that type. A board could only be edited as a board, and an image could only be replaced with another image. Users had to decide on day one and could not change their mind.",
+      feedback: "An admin asked whether the flowchart could be edited, because many updates only needed a change to the flowchart.",
+      before: "Choose the type when you create the document. After publishing, you can only edit in that type.",
+      after: "Choose the type inside the edit page. After saving, you can switch between board and image whenever you need to.",
+      change: "I proposed the fix myself: a more flexible way to create flowchart documents. The type is no longer fixed at the start. Users choose it in the edit page, and after saving they can open edit and change the file type.",
+      risk: "Switching the type replaces the old flowchart, so one wrong click could delete someone's work.",
+      safeguard: "I added a confirmation modal before the switch. If users want to keep both versions, they create a new document instead of changing the current one. If they still want to change, the old flowchart is deleted with their consent.",
+      buttons: [
+        { label: "Create new document", color: "Primary green", reason: "It is the safest action, because nothing is lost. If someone decides too fast, they land on the safe choice." },
+        { label: "Change anyway", color: "Orange", reason: "It deletes the old flowchart, so the color asks for attention and makes sure the choice is made on purpose." }
+      ],
+      tradeoff: "Switching now takes one extra step. I accepted that because deleting a flowchart by mistake costs more.",
+      screens: [
+        { src: "/images/dm-flowchart-before.png", alt: "DM document list with the Add menu open, showing two options: Upload image and Create board", caption: "Before: the type is chosen when the document is created, from the Add menu. Options: Upload image, Create board." },
+        { src: "/images/dm-flowchart-editor.png", alt: "DM document editor with the Flowchart section showing two buttons: Create board and Upload image", caption: "After: the type is chosen inside the document editor. Buttons: Create board, Upload image." },
+        { src: "/images/dm-flowchart-confirm.png", alt: "Confirmation modal asking to change the flowchart type, with buttons Cancel, Create new document and Change anyway", caption: "After: confirmation before switching. The text says the old board will be replaced with an image, unsaved changes are saved first, and that creating a new document keeps both versions." }
+      ]
+    },
+    feedbackLoops: [
+      {
+        source: "Leader, during the field trial",
+        hook: "Unknown face? Ask if they attend on behalf of someone.",
+        feedback: "The first version of the daily meeting blocked members who were not from the line in the meeting. A leader suggested letting everyone attend by face scan and labelling them as guests, because in the field many members cover for someone else's attendance.",
+        change: "Every face that is not on the list now gets a modal, with a button to choose whether that person was attending on behalf of someone."
+      },
+      {
+        source: "Head of department (HOD)",
+        hook: "HOD said: one focus, no scrolling.",
+        feedback: "The leader dashboard should highlight only one thing, keep unrelated information in other tabs, and fit without scrolling.",
+        doubt: "I had already designed a dashboard I thought was insightful enough. After this feedback I doubted the redesign, because the page would feel plain, with less information to fill it.",
+        change: "The leader dashboard is split into tabs. Inspection Rate and Papercard each have their own tab.",
+        screen: { src: "/images/dm-leader-dashboard.png", alt: "Leader dashboard with two tabs, Inspection Rate and Papercard. The Inspection Rate tab shows four target cards, a trend chart and an OK and NG table", caption: "Leader dashboard after the change. The Inspection Rate tab is the main focus, and Papercard has its own tab." }
+      }
+    ],
+    outcome: "Deployed and in use by about 80 users. Papercard filling, meetings, attendance, documentation, problem tracking and dashboards now all run in the app. Delivered from mid October to the end of November.",
     reflection: "This project taught me the most. I learned how designers and developers share one codebase, how to build a dashboard that is insightful instead of just full of numbers, and how Git works when several people push to the same repository."
   },
   {

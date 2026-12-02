@@ -137,7 +137,7 @@ nav {
 }
 .nav-links a,
 .nav-links a.active { border-radius: 0; background: transparent; }
-.nav-links a { font-family: var(--font-sans); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.nav-links a { font-family: var(--font-sans); font-size: .75rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .nav-links a:hover { background: transparent; }
 .pill { top: auto; bottom: 0; height: 1px; border-radius: 0; background: #000; }
 .nav-toggle { color: #000; }
@@ -150,12 +150,12 @@ nav {
   line-height: .82;
 }
 .hero p { max-width: 430px; font-size: 1rem; }
-.hero-meta { font-family: var(--font-sans); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+.hero-meta { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .section-label {
   font-family: var(--font-sans);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: .14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .work-list { gap: clamp(90px, 13vw, 180px); }
@@ -179,14 +179,14 @@ nav {
   letter-spacing: -.035em;
   line-height: .98;
 }
-.work-text p { max-width: 490px; font-size: .94rem; line-height: 1.85; }
+.work-text p { max-width: 490px; font-size: 1rem; line-height: 1.85; }
 .tags span {
   padding: 6px 10px;
   border: 1px solid var(--color-border);
   border-radius: 0;
   background: transparent;
   color: var(--color-text-secondary);
-  font-size: .68rem;
+  font-size: 0.75rem;
 }
 .tags span:hover { background: #000; color: #fff; }
 .unpack { font-family: var(--font-sans); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
@@ -284,7 +284,7 @@ footer .foot a:hover { color: #ccc; }
 .cs-eyebrow {
   font-size: .8rem;
   text-transform: uppercase;
-  letter-spacing: .1em;
+  letter-spacing: 0.08em;
   color: var(--color-text-tertiary);
   font-weight: 600;
   margin-bottom: 16px;
@@ -317,9 +317,9 @@ footer .foot a:hover { color: #ccc; }
   margin-bottom: 0;
 }
 .cs-meta-strip dt {
-  font-size: .7rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: .09em;
+  letter-spacing: 0.08em;
   color: var(--color-text-tertiary);
   font-weight: 600;
   margin-bottom: 4px;
@@ -434,9 +434,9 @@ footer .foot a:hover { color: #ccc; }
 }
 
 .cs-dt-stage {
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: .12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-text-tertiary);
   min-width: 28px;
@@ -553,7 +553,7 @@ footer .foot a:hover { color: #ccc; }
 .cs-next-label {
   font-size: .8rem;
   text-transform: uppercase;
-  letter-spacing: .1em;
+  letter-spacing: 0.08em;
   color: var(--color-text-tertiary);
   font-weight: 600;
 }
@@ -614,7 +614,7 @@ body::after {
   flex-wrap: wrap;
   gap: 4px 0;
   color: var(--color-text-secondary);
-  font-size: .68rem;
+  font-size: 0.75rem;
   letter-spacing: .06em;
   line-height: 1.6;
   text-transform: uppercase;

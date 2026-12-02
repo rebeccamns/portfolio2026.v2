@@ -9,7 +9,7 @@ export default function ProjectCard({ p, i }) {
       <Link href={`/work/${p.slug}`} className="work-img" aria-label={p.title}>
         <div className="par">
           {p.video ? (
-            <ProjectVideo src={p.video} poster={p.image} autoPlay muted loop playsInline aria-label={`${p.title} preview`} />
+            <ProjectVideo src={p.video} poster={p.image} autoPlay muted loop playsInline observeVisibility preload="metadata" aria-label={`${p.title} preview`} />
           ) : (
             <img src={p.image} alt={p.title} loading="lazy" />
           )}
@@ -22,7 +22,7 @@ export default function ProjectCard({ p, i }) {
         </div>
         <h2>{p.title}</h2>
         <p>{bold(p.summary)}</p>
-        <Link href={`/work/${p.slug}`} className="unpack">Read the case study <i>?</i></Link>
+        <Link href={`/work/${p.slug}`} className="unpack">Read the case study <i>{"→"}</i></Link>
       </div>
     </Reveal>
   );

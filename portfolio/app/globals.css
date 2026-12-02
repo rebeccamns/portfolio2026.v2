@@ -234,10 +234,10 @@ nav {
 .profile-block { display: flex; flex-direction: column; gap: 8px; }
 
 .profile-block-title {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--color-text-tertiary);
 }
 
@@ -271,7 +271,7 @@ nav {
 .profile-list li:hover { border-color: var(--color-accent); }
 
 .profile-list-period {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--color-text-tertiary);
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -357,7 +357,7 @@ nav {
   color: white;
 }
 .profile-contact-arrow {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   opacity: 0.6;
 }
 
@@ -547,7 +547,7 @@ nav {
   bottom: -26px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--color-text-secondary);
   white-space: nowrap;
@@ -770,7 +770,7 @@ nav {
 .project-card-status {
   padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: var(--radius-sm);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.025em;
@@ -806,7 +806,7 @@ nav {
   color: var(--color-text-secondary);
   padding: 2px var(--spacing-xs);
   border-radius: var(--radius-sm);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 500;
   border: 1px solid var(--color-border-light);
   opacity: 0.7;
@@ -1063,7 +1063,7 @@ footer {
   .sentence-line.middle { padding: 90px 120px; margin: -90px -120px; gap: 12px; }
   .float-icon { width: 58px; height: 58px; margin-top: -29px; margin-left: -29px; }
   .float-icon svg { width: 22px; height: 22px; }
-  .icon-label { font-size: 0.62rem; bottom: -24px; }
+  .icon-label { font-size: 0.75rem; bottom: -24px; }
 
   /* Projects */
   .projects-grid { grid-template-columns: 1fr; }
@@ -1096,10 +1096,10 @@ footer {
   gap: var(--spacing-md);
 }
 .cs-section-label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   color: var(--color-text-tertiary);
 }
 
@@ -1180,7 +1180,7 @@ footer {
   position: absolute;
   top: var(--spacing-md);
   left: var(--spacing-md);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -1357,7 +1357,7 @@ footer {
 }
 
 .cs-tag {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1420,7 +1420,7 @@ footer {
 .cs-process-icon--green { background: rgba(5,150,105,0.1);   color: #059669; }
 
 .cs-process-label {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -1441,7 +1441,7 @@ footer {
   gap: 6px;
 }
 .cs-flow-step {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   padding: 4px 10px;
   background: var(--color-background-tertiary);
