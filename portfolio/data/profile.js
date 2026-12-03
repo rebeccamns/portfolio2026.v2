@@ -20,6 +20,34 @@ export const profile = {
     "Data & ML": ["Machine Learning", "Deep Learning"],
     Tools: ["Power BI", "Git / GitHub", "Notion"],
   },
+  skillGroups: {
+    headline: "A designer who can build it.",
+    support: "I studied software engineering, so I know how a design gets built, and I can build it myself.",
+    groups: [
+      {
+        key: "design",
+        label: "Design",
+        tag: "My main role",
+        proof: "Used on all three OPPO products.",
+        skills: ["Figma", "UI/UX Design", "Prototyping", "Design Thinking", "Design Systems", "User Research"]
+      },
+      {
+        key: "build",
+        label: "Build",
+        tag: "My twist",
+        proof: "I built the frontend of two OPPO products, so I design with the code in mind.",
+        skills: ["Next.js", "React", "Tailwind CSS", "HTML / CSS / JS", "Git / GitHub", "Python", "Java", "SQL"]
+      },
+      {
+        key: "data",
+        label: "Data and machine learning",
+        tag: "Growing interest",
+        proof: "I am interested in data analysis and machine learning, and I have started with a CNN project, a research paper and AWS training.",
+        skills: ["Machine Learning", "Deep Learning", "Power BI"],
+        work: ["Pneumonia Detection with CNN (2024)", "NASA Acronym Expansion, NMT/SMT research paper (2024)", "AWS Machine Learning Training (Jul 2025)"]
+      }
+    ]
+  },
   experience: [
     { period: "Jul to Dec 2026", role: "UI/UX Developer Intern", org: "OPPO Manufacturing Indonesia", points: [
       "Designed internal manufacturing products from research and flowcharts to frontend in Next.js.",

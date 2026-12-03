@@ -57,13 +57,22 @@ export default function About() {
 
       <section className="about-section about-skills-section">
         <Reveal className="about-section-label"><p className="cs-section-index">03 <span>/</span> Skills</p></Reveal>
-        <div className="about-section-content skills">
-          {Object.entries(p.skills).map(([g, list], idx) => (
-            <Reveal key={g} delay={idx * 60} className="skill-group">
-              <h4>{g}</h4>
-              <div className="tags">{list.map((s) => <span key={s}>{s}</span>)}</div>
-            </Reveal>
-          ))}
+        <div className="about-section-content">
+          <Reveal><h2 className="cs-hook">{p.skillGroups.headline}</h2><p className="cs-support">{p.skillGroups.support}</p></Reveal>
+          <div className="about-skill-groups">
+            {p.skillGroups.groups.map((group, idx) => <Reveal key={group.key} className={`about-skill-block-wrap${group.key === "design" ? " about-skill-block-wrap--wide" : ""}`} delay={idx * 60}>
+              <article className={`about-skill-block about-skill-block--${group.key}`}>
+                <span className="about-skill-tag">{group.tag}</span>
+                <h3 className="cs-hook cs-hook--sm">{group.label}</h3>
+                <p className="cs-support">{group.proof}</p>
+                <div className="tags">{group.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+                {group.work && <div className="about-skill-work">
+                  <h4>Where I used it</h4>
+                  <ul>{group.work.map((item) => <li className="cs-support" key={item}>{item}</li>)}</ul>
+                </div>}
+              </article>
+            </Reveal>)}
+          </div>
         </div>
       </section>
 

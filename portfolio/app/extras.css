@@ -1630,6 +1630,62 @@ body::after {
   letter-spacing: 0.08em;
 }
 
+.about-skills-section .cs-hook { margin: 0 0 18px; }
+.about-skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 42px;
+}
+
+.about-skill-block-wrap--wide { grid-column: 1 / -1; }
+.about-skill-block {
+  height: 100%;
+  min-width: 0;
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  background: var(--color-background-secondary);
+  color: var(--color-text-primary);
+}
+
+.about-skill-block--design {
+  padding: 36px;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+.about-skill-tag,
+.about-skill-work h4 {
+  display: block;
+  margin: 0 0 14px;
+  color: var(--color-text-tertiary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-skill-block h3 { margin: 0 0 18px; }
+.about-skill-block p { margin: 0; }
+.about-skill-block--design h3,
+.about-skill-block--design p,
+.about-skill-block--design .about-skill-tag { color: var(--color-background); }
+.about-skill-block .tags { gap: 8px; margin: 28px 0 0; }
+.about-skill-block .tags span {
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid var(--color-text-primary);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+}
+
+.about-skill-block--design .tags span { border-color: var(--color-background); color: var(--color-background); }
+.about-skill-work { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--color-border); }
+.about-skill-work ul { margin: 0; padding: 0; list-style: none; }
+.about-skill-work li + li { margin-top: 10px; }
+
 .about-closing {
   display: flex;
   align-items: flex-end;
@@ -1682,6 +1738,10 @@ body::after {
   .about-principle {
     gap: 18px;
   }
+  .about-skill-groups { grid-template-columns: 1fr; }
+  .about-skill-block-wrap--wide { grid-column: 1; }
+  .about-skill-block,
+  .about-skill-block--design { padding: 24px; }
   .about-closing {
     align-items: flex-start;
     flex-direction: column;
