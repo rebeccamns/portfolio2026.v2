@@ -199,9 +199,9 @@ export default async function Case({ params }) {
           </div>
         </section>}
         {p.feedbackLoops && <section className="cs-section cs-content-section container-editorial">
-          <Reveal className="cs-content-header"><p className="cs-section-index">{nextSection()} <span>/</span> More feedback that changed the design</p></Reveal>
+          <Reveal className="cs-content-header"><p className="cs-section-index">{nextSection()} <span>/</span> {p.iteration ? "More feedback that changed the design" : "Feedback that changed the design"}</p></Reveal>
           <div className="cs-case-content">
-            <Reveal><h2 className="cs-section-heading">More feedback that changed the design</h2></Reveal>
+            <Reveal><h2 className="cs-section-heading">{p.iteration ? "More feedback that changed the design" : "Feedback that changed the design"}</h2></Reveal>
             {p.feedbackLoops.map((item, idx) => <div className="cs-feedback-loop" key={item.source}>
               <Reveal><h3 className="cs-hook cs-feedback-hook">{item.hook}</h3></Reveal>
               <Reveal delay={idx * 60}>

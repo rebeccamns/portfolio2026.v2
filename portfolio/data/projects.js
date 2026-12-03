@@ -128,45 +128,64 @@ export const projects = [
     status: "Design and frontend done, backend pending",
     overview: "Return China replaced a manual return process across six user groups with one app and one shared record.",
     owned: "I ran requirements with six user groups, designed the whole app, and built the frontend.",
-    problem: "Returning material to China passes through many divisions. It was handled by hand, mistakes happened in the field, and no digital record showed what had happened.",
+    evidence: [
+      { value: "6", label: "user groups, one shared record" },
+      { value: "100+", label: "Figma pages, designed and built as a working frontend" },
+      { value: "5", label: "roles saw the app: PIC, PMC, Exim, QC and Return staff" },
+      { value: "40%", label: "of the project spent on requirements before designing" }
+    ],
+    feedbackLoops: [
+      {
+        source: "A user, during the flow review",
+        hook: "Admin can intervene? Only to move an MO back.",
+        feedback: "A user corrected my flowchart for the intervene flow. I had Admin able to intervene in a running MO.",
+        change: "The flow was narrowed so Admin only helps move an MO back to its previous step. It is still in progress and needs more clarity from users."
+      }
+    ],
+    problem: "Returning material to China crossed many divisions and ran on Excel and chat. Everything was counted by hand and nothing was tracked digitally. The quantity that arrived in China could differ from the quantity sent here, and that caused real problems.",
     painPoints: [
-      { title: "Many divisions, one flow", body: "A return crosses **six user groups**: PMC, Warehouse, IQC, Return staff, Exim and Admin. Each handled its own part.", fix: "**One app** for the full return process. All six groups work in the same system." },
-      { title: "Manual handling", body: "Mistakes happened in the field, during **packing and scanning**.", fix: "**Packing and scanning forms** made for mobile, so data is entered while the work happens." },
-      { title: "No digital record", body: "Nothing was recorded in detail, so nobody could **trace a return** from start to finish.", fix: "A **shared history** and **tracking by MO**. Every group sees the same record, and Admin monitors every flow in real time." }
+      { title: "Many divisions, one flow", body: "A return crosses **six user groups**: PMC, Warehouse, IQC, Return staff, Exim and Admin. They coordinated through **Excel and chat**.", fix: "**One app** for the full return process. All six groups work in the same system." },
+      { title: "Manual handling", body: "**Quantity, weight and photos** were typed into Excel by hand, which invites human error. Entering data on a phone in the field was also hard.", fix: "**Packing and scanning forms** made for mobile, in steps that show only what the user needs." },
+      { title: "No digital record", body: "Everything was counted by hand, so the **quantity that arrived in China** could differ from the quantity sent, with nothing to trace it.", fix: "Every item is recorded with **quantity, weight and photo** as evidence for China. A **shared history** and **tracking by MO** let every group, and Admin, see the same record." }
     ],
     solution: "One app that covers the full return process. All six groups work in the same system and see the same history. Admin monitors every flow in real time from one dashboard.",
     features: [
       { title: "Return forms", body: "Input forms that stay easy on desktop and on mobile.", solves: [2] },
-      { title: "Packing and scanning", body: "Made for mobile, so workers can enter data while they pack and scan.", solves: [2] },
-      { title: "Tracking by MO", body: "Tables that show where each return is, organised by MO.", solves: [3] },
+      { title: "Packing and scanning", body: "Made for mobile, in steps, so workers enter data while they pack and scan.", solves: [2] },
+      { title: "Evidence per item", body: "Quantity, weight and photo are recorded for each item, as evidence when China receives the pack.", solves: [3] },
+      { title: "Tracking by MO", body: "Tables that show where each return is, organised by MO. Each MO opens to its list of materials.", solves: [3] },
+      { title: "Days in stage", body: "Each MO shows how many days it has been in its stage and its deadline, so users stay on track.", solves: [3] },
       { title: "Shared history", body: "Every group sees the same history and the same data for every step.", solves: [1, 3] },
       { title: "Admin dashboard", body: "Admin maintains each flow and can open any process.", solves: [3] },
       { title: "Light and dark mode", body: "Both modes, with the same navigation in each." }
     ],
     challenges: [
       { challenge: "Six groups with different goals", response: "Requirements took about 40% of the effort. I confirmed each group's flow before designing." },
-      { challenge: "Flows that look similar but are not the same", response: "I drew each flow as a plain language flowchart and checked it with users." },
-      { challenge: "My first frontend build in a while", response: "I used AI agents to move faster and kept the components and interactions consistent myself." }
+      { challenge: "Flows that look similar but are not the same", response: "Return staff and IQC both show an MO list with the materials inside, but the actions differ. IQC scans the UPN, its photo, the UPN sticker and the carton sticker. Return staff create cartons, enter the weight and scan the sticker. I drew each flow as a plain language flowchart and checked it with users." },
+      { challenge: "Keeping the frontend consistent across roles", response: "Roles use similar components that behave differently. I used AI agents to move faster and kept the components and interactions consistent myself." },
+      { challenge: "Admin intervention in a running MO", response: "It started as full intervention and was narrowed to moving an MO back one step. It is still in progress and needs more clarity from users." }
     ],
     myRole: [
       "Gathered requirements from six user groups, about 40% of the effort.",
       "Designed insightful tables and the flow monitoring system.",
       "Designed desktop and mobile forms for packing and scanning.",
-      "Built both the UI frames and the interactive frontend with Next.js, React and Tailwind CSS."
+      "Built both the UI frames and the interactive frontend with Next.js, React and Tailwind CSS.",
+      "Prepared the handover for the backend: application documentation, flowcharts, data fields and the source code."
     ],
     collaboration: [
-      { title: "Six groups, six sets of goals", body: "Each group had different goals and a flow that looked similar to the others but was not. I spent about 40% of the project on requirements before designing." },
+      { title: "Six groups, six sets of goals", body: "Each group had different goals and a flow that looked similar to the others but was not. I spent about 40% of the project on requirements before designing, mostly in meetings and chats with the PIC who understands the overall flow." },
       { title: "Flowcharts in plain language", body: "I drew each flow as a simple flowchart, so users could confirm it without technical knowledge." },
-      { title: "A handover for the backend", body: "The backend still needs a developer. I prepared application documentation and flowcharts so that person can continue." }
+      { title: "A handover for the backend", body: "The backend and the intervene flow still need a developer. I prepared application documentation, flowcharts, data fields and the source code so that person can continue." }
     ],
     decisions: [
       { label: "Requirements before screens", description: "Similar flows across departments confused the UX. I confirmed each group's flow first, then designed." },
-      { label: "Each screen serves one task", description: "I removed the information, components and data a user does not need for that task, so the screen is easier to understand." },
-      { label: "Mobile for the floor, desktop for the rest", description: "Packing and scanning happen on the floor, so I designed those forms for mobile. Supervisors and admin get desktop views." },
+      { label: "Forms in steps", description: "Input forms use a stepper and show only the data needed on that screen, so users do not carry extra mental load." },
+      { label: "Mobile for the floor, desktop for the rest", description: "Workers scan with a scanner and take photos on a work phone, and used to retype everything into Excel later. I designed one simple mobile form for that, and a different desktop view for everyone else." },
       { label: "One shared history", description: "Six groups enter data at different steps. One history shows everyone the same record, so nobody has to ask another division what happened." },
-      { label: "Tables that follow the MO", description: "Users track a return by MO, so the tables are organised the same way." }
+      { label: "Tables that follow the MO, inside an accordion", description: "Users track a return by MO, and one MO holds many materials. Each MO is an accordion with its table inside. My first Exim view was a full table. I dropped it so users can see the table clearly." },
+      { label: "More information, not less", description: "I added the number of days an MO has been in its stage, plus its deadline, so users always know which MOs are still in progress and how long they have waited." }
     ],
-    outcome: "Design and frontend are complete. The app is not live yet because it is waiting for a backend developer. Built from mid September to mid October.",
+    outcome: "Design and frontend are complete. The app is not live yet because it is waiting for a backend developer, who will also build the intervene flow. The PIC and PO approved the flow, and the demo to the PIC and PMC went well. They said it was enough. The HOD has not seen it yet. After launch I would measure time per return, number of mistakes and returns without a record. Built from mid September to mid October.",
     reflection: "This was my first frontend build in a while. I used AI agents to move faster and kept component design and interaction consistent myself. It taught me to be detailed, to explain a flow in plain language, and to document an app so someone else can continue it."
   },
   {
