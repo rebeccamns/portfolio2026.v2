@@ -25,7 +25,7 @@ export const projects = [
     overview: "Daily Management (DM) moved the daily meeting, the papercard and the problem analysis from Excel into one system.",
     owned: "I designed the screens and the multi-role dashboard, and built the frontend with one teammate.",
     evidence: [
-      { value: "80+", label: "Users in the app" },
+      { value: "80+", label: "users in the app, mostly DM members who represent their lines" },
       { value: "5", label: "roles: admin, leader, member, supervisor and HOD" },
       { value: "5", label: "official review meetings, each adding features" },
       { value: "10+", label: "versions, from small to mid updates" }
@@ -110,7 +110,7 @@ export const projects = [
         screen: { src: "/images/dm-leader-dashboard.png", alt: "Leader dashboard with two tabs, Inspection Rate and Papercard. The Inspection Rate tab shows four target cards, a trend chart and an OK and NG table", caption: "Leader dashboard after the change. The Inspection Rate tab is the main focus, and the larger chart fills the space." }
       }
     ],
-    outcome: "Deployed and in use by about 80 users. Papercard filling, meetings, attendance, documentation, problem tracking and dashboards now all run in the app. Delivered from mid October to the end of November.",
+    outcome: "Deployed and in use by 80+ users. Papercard filling, meetings, attendance, documentation, problem tracking and dashboards now all run in the app. Delivered from mid October to the end of November.",
     reflection: "This project taught me the most. I learned how designers and developers share one codebase, how to build a dashboard that is insightful instead of just full of numbers, and how Git works when several people push to the same repository."
   },
   {
