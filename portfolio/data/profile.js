@@ -1,7 +1,7 @@
 export const profile = {
   name: "Rebecca Mansjhur",
   tagline: "Junior product designer with software engineering background",
-  heroLine: "I design and build internal tools for factory teams. At OPPO I worked on three products, and two are already in use.",
+  heroLine: "At OPPO, two of the products I designed are in use. At PT Siaga Abdi Utama, I designed internal and client based products that moved into development, but I no longer track their usage.",
   intro: [
     "I’m a software engineering student and product designer. I overthink, so users don't have to.",
     "All my experience in design thinking leads me not just to solve problems, but to think through every possible way to make users comfortable.",
